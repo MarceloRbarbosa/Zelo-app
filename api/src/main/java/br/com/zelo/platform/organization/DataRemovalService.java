@@ -12,7 +12,7 @@ import br.com.zelo.platform.identity.StaffMemberService;
 import br.com.zelo.platform.identity.StaffSummary;
 
 @Service
-public class DataRemovalService {
+class DataRemovalService {
 
 	private final DataRemovalRepository repository;
 

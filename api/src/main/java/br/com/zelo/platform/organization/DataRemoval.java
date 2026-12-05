@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "data_removals")
-public class DataRemoval {
+class DataRemoval {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
