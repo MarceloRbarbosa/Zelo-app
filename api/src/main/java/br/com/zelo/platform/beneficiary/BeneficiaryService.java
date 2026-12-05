@@ -23,8 +23,6 @@ import br.com.zelo.platform.shared.exception.NotFoundException;
 @Service
 public class BeneficiaryService {
 
-	private static final List<BeneficiaryStatus> VISIBLE = List.of(BeneficiaryStatus.ACTIVE, BeneficiaryStatus.INACTIVE);
-
 	private final BeneficiaryRepository repository;
 
 	private final EnrollmentLookup enrollmentLookup;
@@ -51,7 +49,7 @@ public class BeneficiaryService {
 		List<BeneficiaryStatus> statuses = switch (search.status()) {
 			case ACTIVE -> List.of(BeneficiaryStatus.ACTIVE);
 			case INACTIVE -> List.of(BeneficiaryStatus.INACTIVE);
-			case ALL -> VISIBLE;
+			case ALL -> BeneficiaryStatus.VISIBLE;
 		};
 		Specification<Beneficiary> spec = (root, query, cb) -> root.get("status").in(statuses);
 		// The typed text must start a word of the name: "mu" finds Murilo and Ana Muniz, not Samuel.
@@ -170,7 +168,7 @@ public class BeneficiaryService {
 	}
 
 	private Beneficiary findVisible(Long id) {
-		return repository.findByIdAndStatusIn(id, VISIBLE)
+		return repository.findByIdAndStatusIn(id, BeneficiaryStatus.VISIBLE)
 			.orElseThrow(() -> new NotFoundException("Beneficiary " + id + " not found"));
 	}
 

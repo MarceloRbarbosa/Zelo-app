@@ -21,8 +21,6 @@ import br.com.zelo.platform.shared.exception.NotFoundException;
 @Service
 class BeneficiaryDocumentService {
 
-	private static final List<BeneficiaryStatus> VISIBLE = List.of(BeneficiaryStatus.ACTIVE, BeneficiaryStatus.INACTIVE);
-
 	private final BeneficiaryDocumentRepository repository;
 
 	private final BeneficiaryRepository beneficiaryRepository;
@@ -124,7 +122,7 @@ class BeneficiaryDocumentService {
 	}
 
 	private void requireVisible(Long beneficiaryId) {
-		beneficiaryRepository.findByIdAndStatusIn(beneficiaryId, VISIBLE)
+		beneficiaryRepository.findByIdAndStatusIn(beneficiaryId, BeneficiaryStatus.VISIBLE)
 			.orElseThrow(() -> new NotFoundException("Beneficiary " + beneficiaryId + " not found"));
 	}
 
