@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface AssistanceItemRepository extends JpaRepository<AssistanceItem, Long> {
+interface AssistanceItemRepository extends JpaRepository<AssistanceItem, Long> {
 
 	List<AssistanceItem> findAllByOrderByNameAsc();
 

@@ -7,7 +7,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-public record ReceiptRequest(
+record ReceiptRequest(
 		@NotNull Long itemId,
 		@NotNull @Positive Integer quantity,
 		@NotNull @PastOrPresent LocalDate receivedAt,

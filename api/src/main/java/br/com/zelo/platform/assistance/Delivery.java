@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "assistance_deliveries")
-public class Delivery {
+class Delivery {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

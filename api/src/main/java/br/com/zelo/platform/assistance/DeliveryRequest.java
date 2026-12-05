@@ -7,7 +7,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-public record DeliveryRequest(
+record DeliveryRequest(
 		@NotNull Long itemId,
 		@NotNull Long beneficiaryId,
 		@NotNull @Positive Integer quantity,

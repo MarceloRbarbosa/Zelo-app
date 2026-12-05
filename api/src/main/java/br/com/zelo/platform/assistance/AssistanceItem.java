@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "assistance_items")
-public class AssistanceItem {
+class AssistanceItem {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

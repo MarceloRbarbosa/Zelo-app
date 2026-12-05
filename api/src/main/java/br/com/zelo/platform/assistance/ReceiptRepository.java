@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-public interface ReceiptRepository extends JpaRepository<Receipt, Long> {
+interface ReceiptRepository extends JpaRepository<Receipt, Long> {
 
 	List<Receipt> findAllByReceivedAtBetweenOrderByReceivedAtDescIdDesc(LocalDate from, LocalDate to);
 

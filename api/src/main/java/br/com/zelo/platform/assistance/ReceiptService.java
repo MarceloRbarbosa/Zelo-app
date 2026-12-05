@@ -15,7 +15,7 @@ import br.com.zelo.platform.shared.exception.InvalidRequestException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class ReceiptService {
+class ReceiptService {
 
 	static final int MAX_PERIOD_DAYS = 366;
 

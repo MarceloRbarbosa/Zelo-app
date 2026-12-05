@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
+interface DeliveryRepository extends JpaRepository<Delivery, Long> {
 
 	List<Delivery> findAllByDeliveredAtBetweenOrderByDeliveredAtDescIdDesc(LocalDate from, LocalDate to);
 

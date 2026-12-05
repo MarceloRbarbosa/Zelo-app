@@ -12,7 +12,7 @@ import br.com.zelo.platform.shared.exception.ConflictException;
 import br.com.zelo.platform.shared.exception.NotFoundException;
 
 @Service
-public class AssistanceItemService {
+class AssistanceItemService {
 
 	private final AssistanceItemRepository repository;
 

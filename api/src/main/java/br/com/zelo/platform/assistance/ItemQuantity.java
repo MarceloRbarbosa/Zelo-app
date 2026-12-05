@@ -1,6 +1,6 @@
 package br.com.zelo.platform.assistance;
 
-public interface ItemQuantity {
+interface ItemQuantity {
 
 	Long getItemId();
 
