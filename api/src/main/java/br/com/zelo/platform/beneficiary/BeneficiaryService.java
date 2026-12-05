@@ -8,6 +8,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import jakarta.persistence.criteria.Expression;
+
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -52,10 +54,13 @@ public class BeneficiaryService {
 			case ALL -> VISIBLE;
 		};
 		Specification<Beneficiary> spec = (root, query, cb) -> root.get("status").in(statuses);
+		// The typed text must start a word of the name: "mu" finds Murilo and Ana Muniz, not Samuel.
 		if (search.name() != null && !search.name().isBlank()) {
-			String pattern = "%" + escapeLike(stripAccents(search.name().trim().toLowerCase(Locale.ROOT))) + "%";
-			spec = spec.and((root, query, cb) -> cb.like(
-					cb.function("unaccent", String.class, cb.lower(root.get("fullName"))), pattern, '\\'));
+			String prefix = escapeLike(stripAccents(search.name().trim().toLowerCase(Locale.ROOT))) + "%";
+			spec = spec.and((root, query, cb) -> {
+				Expression<String> name = cb.function("unaccent", String.class, cb.lower(root.get("fullName")));
+				return cb.or(cb.like(name, prefix, '\\'), cb.like(name, "% " + prefix, '\\'));
+			});
 		}
 		if (search.documentNumber() != null && !search.documentNumber().isBlank()) {
 			spec = spec.and((root, query, cb) -> cb.equal(root.get("documentNumber"), search.documentNumber().trim()));

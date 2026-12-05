@@ -168,6 +168,25 @@ class BeneficiaryApiIT {
 	}
 
 	@Test
+	void searchMatchesTheStartOfAnyWordOfTheName() throws Exception {
+		jdbcTemplate.update("""
+				INSERT INTO beneficiaries (full_name, document_number, birth_date, phone_number, status) VALUES
+				('Murilo Souza', '22900000001', '2012-01-01', '22900000001', 'ACTIVE'),
+				('Ana Muniz', '22900000002', '2012-01-01', '22900000002', 'ACTIVE'),
+				('Carlos Muamba', '22900000003', '2012-01-01', '22900000003', 'ACTIVE'),
+				('Samuel Dias', '22900000004', '2012-01-01', '22900000004', 'ACTIVE')
+				""");
+
+		mockMvc.perform(get(URL).with(admin()).param("name", "mU"))
+			.andExpect(jsonPath("$.length()").value(3))
+			.andExpect(jsonPath("$[0].fullName").value("Ana Muniz"))
+			.andExpect(jsonPath("$[1].fullName").value("Carlos Muamba"))
+			.andExpect(jsonPath("$[2].fullName").value("Murilo Souza"));
+		mockMvc.perform(get(URL).with(admin()).param("name", "m")).andExpect(jsonPath("$.length()").value(3));
+		mockMvc.perform(get(URL).with(admin()).param("name", "ana mu")).andExpect(jsonPath("$.length()").value(1));
+	}
+
+	@Test
 	void searchTreatsPercentAndUnderscoreLiterally() throws Exception {
 		jdbcTemplate.update("""
 				INSERT INTO beneficiaries (full_name, document_number, birth_date, phone_number, status)
