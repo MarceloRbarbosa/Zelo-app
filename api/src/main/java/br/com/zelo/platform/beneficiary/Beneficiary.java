@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "beneficiaries")
-public class Beneficiary {
+class Beneficiary {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

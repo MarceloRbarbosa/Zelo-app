@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface BeneficiaryDocumentRepository extends JpaRepository<BeneficiaryDocument, Long> {
+interface BeneficiaryDocumentRepository extends JpaRepository<BeneficiaryDocument, Long> {
 
 	List<BeneficiaryDocument> findAllByBeneficiaryIdOrderByUploadedAtDesc(Long beneficiaryId);
 

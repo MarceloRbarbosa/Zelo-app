@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "beneficiary_documents")
-public class BeneficiaryDocument {
+class BeneficiaryDocument {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

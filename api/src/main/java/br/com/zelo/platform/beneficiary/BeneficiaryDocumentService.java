@@ -19,7 +19,7 @@ import br.com.zelo.platform.shared.exception.InvalidRequestException;
 import br.com.zelo.platform.shared.exception.NotFoundException;
 
 @Service
-public class BeneficiaryDocumentService {
+class BeneficiaryDocumentService {
 
 	private static final List<BeneficiaryStatus> VISIBLE = List.of(BeneficiaryStatus.ACTIVE, BeneficiaryStatus.INACTIVE);
 

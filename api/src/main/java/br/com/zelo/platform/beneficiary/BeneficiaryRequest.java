@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 
-public record BeneficiaryRequest(
+record BeneficiaryRequest(
 		@NotBlank @Size(max = 150) String fullName,
 		@NotBlank @Cpf String documentNumber,
 		@NotNull @Past LocalDate birthDate,

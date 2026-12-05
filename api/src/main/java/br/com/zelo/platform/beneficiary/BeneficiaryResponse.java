@@ -2,7 +2,7 @@ package br.com.zelo.platform.beneficiary;
 
 import java.time.LocalDate;
 
-public record BeneficiaryResponse(
+record BeneficiaryResponse(
 		Long id,
 		String fullName,
 		String documentNumber,

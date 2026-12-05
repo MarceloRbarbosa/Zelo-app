@@ -14,7 +14,7 @@ import jakarta.validation.Payload;
 @Constraint(validatedBy = CpfValidator.class)
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface Cpf {
+@interface Cpf {
 
 	String message() default "must be a valid CPF";
 
