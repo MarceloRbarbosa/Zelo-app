@@ -8,7 +8,7 @@ import br.com.zelo.platform.shared.exception.InvalidRequestException;
 import br.com.zelo.platform.shared.exception.NotFoundException;
 
 @Service
-public class ProfileService {
+class ProfileService {
 
 	private final StaffMemberRepository repository;
 

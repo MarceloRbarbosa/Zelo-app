@@ -1,6 +1,6 @@
 package br.com.zelo.platform.identity;
 
-public enum StaffStatus {
+enum StaffStatus {
 	ACTIVE,
 	BLOCKED
 }

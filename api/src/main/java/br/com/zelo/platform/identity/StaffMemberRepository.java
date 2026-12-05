@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
-public interface StaffMemberRepository extends JpaRepository<StaffMember, Long> {
+interface StaffMemberRepository extends JpaRepository<StaffMember, Long> {
 
 	// Row lock so concurrent failed logins cannot overwrite each other's attempt count.
 	@Lock(LockModeType.PESSIMISTIC_WRITE)

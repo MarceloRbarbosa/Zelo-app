@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import br.com.zelo.platform.shared.security.SecurityConfig;
 
 @Service
-public class TokenService {
+class TokenService {
 
 	static final Duration TOKEN_VALIDITY = Duration.ofHours(8);
 

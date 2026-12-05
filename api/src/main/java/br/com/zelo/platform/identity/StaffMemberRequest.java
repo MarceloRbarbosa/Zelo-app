@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record StaffMemberRequest(
+record StaffMemberRequest(
 		@NotBlank @Size(max = 150) String fullName,
 		@NotBlank @Email @Size(max = 100) String email,
 		// BCrypt only uses the first 72 bytes of a password.

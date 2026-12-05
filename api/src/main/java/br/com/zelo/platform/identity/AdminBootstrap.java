@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 // Creates the first administrator from ADMIN_EMAIL / ADMIN_PASSWORD when none exists yet.
 @Component
-public class AdminBootstrap implements ApplicationRunner {
+class AdminBootstrap implements ApplicationRunner {
 
 	private static final Logger log = LoggerFactory.getLogger(AdminBootstrap.class);
 

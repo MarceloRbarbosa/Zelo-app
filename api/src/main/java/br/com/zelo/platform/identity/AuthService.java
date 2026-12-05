@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.com.zelo.platform.shared.exception.UnauthorizedException;
 
 @Service
-public class AuthService {
+class AuthService {
 
 	static final int MAX_FAILED_ATTEMPTS = 5;
 

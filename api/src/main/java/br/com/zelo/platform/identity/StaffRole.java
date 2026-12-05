@@ -5,7 +5,7 @@ import java.util.Arrays;
 import org.springframework.security.core.Authentication;
 
 // Ordered from the top: each role manages only the roles below it, except the admin, who also manages admins.
-public enum StaffRole {
+enum StaffRole {
 	ROLE_ADMIN,
 	ROLE_COORDINATOR,
 	ROLE_VOLUNTEER;

@@ -1,6 +1,6 @@
 package br.com.zelo.platform.identity;
 
-public record StaffMemberResponse(
+record StaffMemberResponse(
 		Long id,
 		String fullName,
 		String email,

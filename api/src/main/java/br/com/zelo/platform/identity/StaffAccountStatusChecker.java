@@ -7,7 +7,7 @@ import br.com.zelo.platform.shared.security.AccountState;
 import br.com.zelo.platform.shared.security.AccountStatusChecker;
 
 @Component
-public class StaffAccountStatusChecker implements AccountStatusChecker {
+class StaffAccountStatusChecker implements AccountStatusChecker {
 
 	private final StaffMemberRepository repository;
 
