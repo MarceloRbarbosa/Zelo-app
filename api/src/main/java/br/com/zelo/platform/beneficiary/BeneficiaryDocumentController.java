@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import br.com.zelo.platform.shared.security.CurrentStaff;
+
 // Documents of children and families: only admins and coordinators see or change them.
 @RestController
 @RequestMapping("/api/v1/beneficiaries/{beneficiaryId}/documents")
@@ -41,7 +43,7 @@ public class BeneficiaryDocumentController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public DocumentResponse upload(@PathVariable Long beneficiaryId, @RequestParam String title,
 			@RequestParam MultipartFile file, Authentication authentication) {
-		return service.upload(beneficiaryId, title, file, Long.valueOf(authentication.getName()));
+		return service.upload(beneficiaryId, title, file, CurrentStaff.from(authentication).id());
 	}
 
 	@GetMapping("/{documentId}/content")

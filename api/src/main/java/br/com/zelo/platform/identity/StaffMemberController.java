@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.zelo.platform.shared.security.CurrentStaff;
+
 @RestController
 @RequestMapping("/api/v1/staff-members")
 // Admins and coordinators manage the team; StaffRole decides which members each one may create or block.
@@ -41,7 +43,7 @@ public class StaffMemberController {
 
 	@PostMapping("/{id}/block")
 	public StaffMemberResponse block(@PathVariable Long id, Authentication authentication) {
-		return service.block(id, Long.valueOf(authentication.getName()), StaffRole.of(authentication));
+		return service.block(id, CurrentStaff.from(authentication).id(), StaffRole.of(authentication));
 	}
 
 	@PostMapping("/{id}/unblock")

@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.zelo.platform.shared.security.CurrentStaff;
+
 @RestController
 @RequestMapping("/api/v1/organization")
 @PreAuthorize("hasRole('ADMIN')")
@@ -35,7 +37,7 @@ public class OrganizationController {
 	@ResponseStatus(HttpStatus.CREATED)
 	public DataRemovalResponse removeData(@PathVariable Long id, @Valid @RequestBody DataRemovalRequest request,
 			Authentication authentication) {
-		return dataRemovalService.remove(id, request, Long.valueOf(authentication.getName()));
+		return dataRemovalService.remove(id, request, CurrentStaff.from(authentication).id());
 	}
 
 }
