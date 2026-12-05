@@ -101,11 +101,6 @@ window.addEventListener('hashchange', route);
 window.addEventListener(UNAUTHORIZED_EVENT, () => {
   main = null;
   void start();
-
-// Service worker only in the built app; in development Vite serves files that change all the time.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  void navigator.serviceWorker.register('/sw.js');
-}
 });
 void start();
 
