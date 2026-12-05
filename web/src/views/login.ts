@@ -70,7 +70,7 @@ function demoNotice(): HTMLElement {
       {},
       'Todos os dados são fictícios. Entre com uma das contas abaixo; a senha de todas é ',
       el('strong', {}, 'password'),
-      '.',
+      '. Não altere a senha: as contas são compartilhadas por todos que testam a plataforma.',
     ),
     el(
       'dl',
