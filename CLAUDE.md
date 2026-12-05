@@ -27,6 +27,10 @@ celulares intermediários com rede 4G/Wi-Fi instável.
 
 Tela que só combina dados de outros módulos (ex.: calendário) não vira módulo.
 
+Fronteiras entre módulos:
+- Dependência só desce de grau: `shared` (0) ← `identity` (1) ← `beneficiary` (2) ← `program`, `event`, `assistance` (3) ← `organization` (4). Exceção a remover: `beneficiary.EnrollmentLookup`, implementado em `program`.
+- Só fica `public` o controller e o que outro módulo usa (ex.: `BeneficiaryService`, `StaffSummary`); entidade, repository, DTO e service interno ficam package-private, para o compilador barrar acesso de fora.
+
 ## Comandos
 - Banco local: `docker compose up -d`
 - API: `cd api && ./mvnw spring-boot:run` (exige `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`)
