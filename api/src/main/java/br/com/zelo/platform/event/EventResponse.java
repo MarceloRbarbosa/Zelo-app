@@ -6,7 +6,7 @@ import java.util.List;
 
 import br.com.zelo.platform.identity.StaffSummary;
 
-public record EventResponse(
+record EventResponse(
 		Long id,
 		String title,
 		String description,

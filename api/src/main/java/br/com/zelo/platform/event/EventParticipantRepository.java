@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface EventParticipantRepository extends JpaRepository<EventParticipant, Long> {
+interface EventParticipantRepository extends JpaRepository<EventParticipant, Long> {
 
 	Optional<EventParticipant> findByEventIdAndBeneficiaryId(Long eventId, Long beneficiaryId);
 

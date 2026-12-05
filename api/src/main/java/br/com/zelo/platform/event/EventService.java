@@ -20,7 +20,7 @@ import br.com.zelo.platform.shared.exception.NotFoundException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class EventService {
+class EventService {
 
 	static final Duration MAX_PERIOD = Duration.ofDays(366);
 

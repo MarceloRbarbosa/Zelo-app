@@ -19,7 +19,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "events")
-public class Event {
+class Event {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

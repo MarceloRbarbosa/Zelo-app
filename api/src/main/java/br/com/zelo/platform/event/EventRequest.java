@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record EventRequest(
+record EventRequest(
 		@NotBlank @Size(max = 150) String title,
 		String description,
 		@NotNull Instant eventDate,

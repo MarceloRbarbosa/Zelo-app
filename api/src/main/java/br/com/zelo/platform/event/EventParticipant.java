@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "event_participants")
-public class EventParticipant {
+class EventParticipant {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

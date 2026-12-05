@@ -1,6 +1,6 @@
 package br.com.zelo.platform.event;
 
-public enum EventStatus {
+enum EventStatus {
 
 	SCHEDULED, COMPLETED, CANCELED
 
