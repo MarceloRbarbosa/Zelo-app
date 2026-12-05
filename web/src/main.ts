@@ -6,10 +6,10 @@ import { api, session, UNAUTHORIZED_EVENT } from './api.ts';
 import { context } from './context.ts';
 import { markCurrent, renderShell } from './shell.ts';
 import { renderActivities, renderActivity, renderActivityForm } from './views/activities.ts';
+import { renderAgenda } from './views/agenda.ts';
 import { renderAssistance } from './views/assistance.ts';
 import { renderBeneficiaries, renderBeneficiary, renderBeneficiaryForm } from './views/beneficiaries.ts';
 import { renderEvent, renderEventForm, renderEvents } from './views/events.ts';
-import { renderHome } from './views/home.ts';
 import { renderLogin } from './views/login.ts';
 import { renderOrganization } from './views/organization.ts';
 import { renderOverview } from './views/overview.ts';
@@ -41,7 +41,7 @@ const ROUTES: [string, View][] = [
   ['/eventos/novo', (main) => renderEventForm(main)],
   ['/eventos/:id', (main, params) => renderEvent(main, Number(params.id))],
   ['/eventos/:id/editar', (main, params) => renderEventForm(main, Number(params.id))],
-  ['/calendario', (main) => renderHome(main)],
+  ['/calendario', (main) => renderAgenda(main)],
   ['/assistencia', (main) => renderAssistance(main)],
   ['/equipe', (main) => renderTeam(main)],
   ['/organizacao', (main) => renderOrganization(main)],
