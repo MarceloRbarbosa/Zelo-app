@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 
-public record AttendanceBatchRequest(
+record AttendanceBatchRequest(
 		@NotNull Long activityId,
 		@NotNull @PastOrPresent LocalDate attendanceDate,
 		@NotEmpty List<@Valid @NotNull Entry> entries) {

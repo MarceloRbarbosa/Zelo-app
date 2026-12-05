@@ -1,6 +1,6 @@
 package br.com.zelo.platform.program;
 
-public interface AttendanceTotals {
+interface AttendanceTotals {
 
 	Long getBeneficiaryId();
 

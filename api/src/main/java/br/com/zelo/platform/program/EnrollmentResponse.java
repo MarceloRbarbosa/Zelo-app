@@ -2,7 +2,7 @@ package br.com.zelo.platform.program;
 
 import java.time.LocalDate;
 
-public record EnrollmentResponse(
+record EnrollmentResponse(
 		Long beneficiaryId,
 		String fullName,
 		EnrollmentStatus status,

@@ -19,7 +19,7 @@ import br.com.zelo.platform.shared.exception.NotFoundException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class ActivityService {
+class ActivityService {
 
 	private final ActivityRepository repository;
 

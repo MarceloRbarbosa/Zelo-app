@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 // Class diary: one row per enrolled beneficiary and one column per class date in the requested period.
-public record DiaryResponse(
+record DiaryResponse(
 		Long activityId,
 		String title,
 		ActivityStatus status,

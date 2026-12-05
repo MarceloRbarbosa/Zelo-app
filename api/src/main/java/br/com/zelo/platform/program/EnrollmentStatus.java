@@ -1,6 +1,6 @@
 package br.com.zelo.platform.program;
 
-public enum EnrollmentStatus {
+enum EnrollmentStatus {
 
 	ACTIVE, LEFT
 

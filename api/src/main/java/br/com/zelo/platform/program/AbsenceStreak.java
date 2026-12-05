@@ -2,7 +2,7 @@ package br.com.zelo.platform.program;
 
 import java.time.LocalDate;
 
-public interface AbsenceStreak {
+interface AbsenceStreak {
 
 	Long getActivityId();
 

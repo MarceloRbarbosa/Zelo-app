@@ -17,7 +17,7 @@ import br.com.zelo.platform.shared.exception.InvalidRequestException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class ProgramOverviewService {
+class ProgramOverviewService {
 
 	private final ActivityRepository activityRepository;
 

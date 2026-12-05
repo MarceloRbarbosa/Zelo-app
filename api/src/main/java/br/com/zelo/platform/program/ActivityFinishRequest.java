@@ -4,5 +4,5 @@ import java.time.LocalDate;
 
 import jakarta.validation.constraints.NotNull;
 
-public record ActivityFinishRequest(@NotNull LocalDate endDate) {
+record ActivityFinishRequest(@NotNull LocalDate endDate) {
 }

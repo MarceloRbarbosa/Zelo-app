@@ -3,7 +3,7 @@ package br.com.zelo.platform.program;
 import java.time.LocalDate;
 import java.util.List;
 
-public record ProgramOverviewResponse(
+record ProgramOverviewResponse(
 		LocalDate from,
 		LocalDate to,
 		Integer attendanceRate,

@@ -2,7 +2,7 @@ package br.com.zelo.platform.program;
 
 import java.time.LocalDate;
 
-public record AttendanceBatchResponse(
+record AttendanceBatchResponse(
 		Long activityId,
 		LocalDate attendanceDate,
 		int registered,

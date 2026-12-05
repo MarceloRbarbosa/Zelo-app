@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.com.zelo.platform.shared.exception.InvalidRequestException;
 
 @Service
-public class ClassSessionService {
+class ClassSessionService {
 
 	private final ActivityRepository repository;
 

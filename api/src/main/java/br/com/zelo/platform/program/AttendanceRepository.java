@@ -7,7 +7,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
+interface AttendanceRepository extends JpaRepository<Attendance, Long> {
 
 	@Query("""
 			select a.beneficiaryId from Attendance a

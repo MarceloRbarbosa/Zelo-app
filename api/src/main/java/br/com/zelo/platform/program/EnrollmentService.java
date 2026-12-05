@@ -18,7 +18,7 @@ import br.com.zelo.platform.shared.exception.NotFoundException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class EnrollmentService {
+class EnrollmentService {
 
 	private final EnrollmentRepository repository;
 

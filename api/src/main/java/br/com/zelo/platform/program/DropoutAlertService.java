@@ -13,7 +13,7 @@ import br.com.zelo.platform.beneficiary.BeneficiaryService;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class DropoutAlertService {
+class DropoutAlertService {
 
 	static final int ABSENCE_THRESHOLD = 3;
 

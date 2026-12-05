@@ -2,7 +2,7 @@ package br.com.zelo.platform.program;
 
 import java.time.LocalDate;
 
-public record DropoutAlertResponse(
+record DropoutAlertResponse(
 		Long activityId,
 		String activityTitle,
 		Long beneficiaryId,

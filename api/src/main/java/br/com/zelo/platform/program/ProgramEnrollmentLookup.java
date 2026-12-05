@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.com.zelo.platform.beneficiary.EnrollmentLookup;
 
 @Component
-public class ProgramEnrollmentLookup implements EnrollmentLookup {
+class ProgramEnrollmentLookup implements EnrollmentLookup {
 
 	private final EnrollmentRepository repository;
 

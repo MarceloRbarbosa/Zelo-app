@@ -16,7 +16,7 @@ import br.com.zelo.platform.shared.exception.InvalidRequestException;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class AttendanceService {
+class AttendanceService {
 
 	private final AttendanceRepository attendanceRepository;
 

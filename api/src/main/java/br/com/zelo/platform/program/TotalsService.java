@@ -11,7 +11,7 @@ import br.com.zelo.platform.identity.StaffMemberService;
 import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @Service
-public class TotalsService {
+class TotalsService {
 
 	private final ActivityRepository activityRepository;
 
