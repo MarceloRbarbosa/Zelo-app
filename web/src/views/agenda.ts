@@ -38,7 +38,7 @@ function startOfWeek(iso: string): string {
   return addDays(iso, -weekday);
 }
 
-export async function renderAgenda(main: HTMLElement): Promise<void> {
+export async function renderCalendar(main: HTMLElement): Promise<void> {
   const actions: HTMLElement[] = [];
   if (context.manages) {
     actions.push(link('Novo evento', '#/eventos/novo', 'secondary', { icon: 'plus' }));
