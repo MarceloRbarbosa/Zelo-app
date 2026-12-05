@@ -225,9 +225,15 @@ export async function renderBeneficiary(main: HTMLElement, id: number): Promise<
 
   if (context.manages) {
     const documents = el('div', {}, loading());
+    const history = el('div', {}, loading());
     const deliveries = el('div', {}, loading());
-    main.append(section('Documentos', documents), section('Assistência recebida', deliveries));
+    main.append(
+      section('Documentos', documents),
+      section('Histórico de situação', history),
+      section('Assistência recebida', deliveries),
+    );
     void documentsSection(documents, id);
+    void historySection(history, id);
     try {
       const list: Delivery[] = await api.listBeneficiaryDeliveries(id);
       deliveries.replaceChildren(
@@ -249,6 +255,31 @@ export async function renderBeneficiary(main: HTMLElement, id: number): Promise<
     } catch (cause) {
       deliveries.replaceChildren(message('error', errorText(cause)));
     }
+  }
+}
+
+// Who deactivated or reactivated this person and when, most recent first.
+async function historySection(container: HTMLElement, beneficiaryId: number): Promise<void> {
+  try {
+    const changes = await api.listStatusHistory(beneficiaryId);
+    container.replaceChildren(
+      changes.length === 0
+        ? empty('Nenhuma inativação ou reativação registrada.')
+        : rows(
+            ...changes.map((change) =>
+              row([
+                el('span', { class: 'row__title' }, change.status === 'INACTIVE' ? 'Inativado' : 'Reativado'),
+                el(
+                  'span',
+                  { class: 'row__meta' },
+                  `${formatDateTime(change.changedAt)}${change.changedBy ? `, por ${change.changedBy}` : ''}`,
+                ),
+              ]),
+            ),
+          ),
+    );
+  } catch (cause) {
+    container.replaceChildren(message('error', errorText(cause)));
   }
 }
 

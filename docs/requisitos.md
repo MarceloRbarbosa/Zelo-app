@@ -8,7 +8,7 @@ Quem acessa a plataforma é só a equipe, com **um perfil por pessoa**: Admin, C
 Voluntário. Beneficiários não acessam a plataforma.
 
 ## Requisitos funcionais
-- **RF01 — Beneficiários:** cadastro com CPF obrigatório, válido e único; inativação lógica (o cadastro continua na lista com a situação "Inativo" e pode ser reativado); CPF repetido mostra quem já o tem e oferece reativar; remoção de dados pessoais só a pedido (LGPD), feita pelo admin em Organização; anexos de documentos (PDF, JPG ou PNG, até 5 MB) visíveis a admin e coordenação.
+- **RF01 — Beneficiários:** cadastro com CPF obrigatório, válido e único; inativação lógica (o cadastro continua na lista com a situação "Inativo" e pode ser reativado), com histórico de quem inativou ou reativou e quando, visível a admin e coordenação; CPF repetido mostra quem já o tem e oferece reativar; remoção de dados pessoais só a pedido (LGPD), feita pelo admin em Organização; anexos de documentos (PDF, JPG ou PNG, até 5 MB) visíveis a admin e coordenação.
 - **RF02 — Chamada:** lançamento em lote da chamada do dia de uma turma, só para alunos com matrícula ativa.
 - **RF03 — Alerta de evasão:** beneficiário com **3 ou mais faltas consecutivas** (sequência atual, após a última presença) na mesma turma, com telefone para busca ativa.
 - **RF04 — Equipe e acesso:** cadastro com senha provisória; troca obrigatória no primeiro login; página de perfil com edição; bloqueio com efeito imediato. Hierarquia: cada perfil gerencia só perfis abaixo dele (coordenação gerencia voluntários); o admin, no topo, gerencia todos, inclusive admins.
@@ -43,6 +43,7 @@ Voluntário. Beneficiários não acessam a plataforma.
 ## Modelo de dados
 - **`staff_members`:** `id`, `full_name` (150, not null), `email` (100, unique, not null), `password_hash` (BCrypt), `member_type` (`VOLUNTEER`/`PROFESSIONAL`/`COORDINATOR`), `role` (`ROLE_ADMIN`/`ROLE_COORDINATOR`/`ROLE_VOLUNTEER`), `status` (`ACTIVE`/`BLOCKED`), `must_change_password`, `failed_login_attempts`, `locked_until`, `created_at`.
 - **`beneficiaries`:** `id`, `full_name` (150, not null), `document_number` (CPF, 11, unique), `birth_date`, `phone_number` (20), `address` (255), `status` (`ACTIVE`/`INACTIVE`/`ANONYMIZED`), `created_at`. CPF, nascimento e telefone são obrigatórios, exceto quando anonimizado.
+- **`beneficiary_status_changes`:** `id`, `beneficiary_id` (FK), `status` (`ACTIVE`/`INACTIVE`, a situação depois da mudança), `changed_at`, `changed_by` (FK staff).
 - **`beneficiary_documents`:** `id`, `beneficiary_id` (FK), `title`, `file_name`, `content_type`, `size_bytes`, `storage_key`, `uploaded_at`, `uploaded_by` (FK staff).
 - **`data_removals`:** `id`, `beneficiary_id` (FK), `removed_at`, `removed_by` (FK staff), `note` — prova de que o pedido de remoção foi atendido, sem dados pessoais.
 - **`activities`:** `id`, `title` (100, not null), `description` (255), `status` (`ACTIVE`/`FINISHED`), `start_date` (not null), `end_date` (preenchida ao finalizar).

@@ -61,6 +61,7 @@ Hierarquia: cada perfil cadastra, bloqueia e desbloqueia só perfis abaixo dele;
 | `PUT` | `/api/v1/beneficiaries/{id}` | Atualiza um beneficiário ativo | `200`, `400`, `404`, `409` |
 | `DELETE` | `/api/v1/beneficiaries/{id}` | Inativa o beneficiário (*soft delete*) | `204`, `404` |
 | `POST` | `/api/v1/beneficiaries/{id}/reactivate` | Reativa um beneficiário inativo | `200`, `404` |
+| `GET` | `/api/v1/beneficiaries/{id}/status-history` | Histórico de inativações e reativações, mais recentes primeiro (admin e coordenador) | `200`, `404` |
 
 Corpo de `POST` e `PUT`:
 
@@ -85,6 +86,8 @@ Corpo de `POST` e `PUT`:
 Erros: `400` dados inválidos, `404` beneficiário inexistente, `409` CPF já cadastrado. O `409` traz quem já tem o CPF, para o app oferecer a reativação: `{ "beneficiaryId": 7, "fullName": "...", "status": "INACTIVE" }`.
 
 Filtros da pesquisa, todos opcionais e combináveis: `name` (parte do nome, sem diferenciar maiúsculas nem acentos), `documentNumber` (exato), `activityId` (matriculados ativos na turma), `order` (`ASC` ou `DESC`, padrão `ASC`, pelo nome) e `status` (`ACTIVE`, `INACTIVE` ou `ALL`, padrão `ACTIVE`). Beneficiários anonimizados nunca aparecem. Ex.: `GET /api/v1/beneficiaries?name=souza&order=DESC`.
+
+Cada inativação e cada reativação grava quem fez (conta logada) e quando. O histórico responde `[{ "status": "INACTIVE", "changedAt": "2026-11-16T17:40:00Z", "changedBy": "Clara" }]`, em que `status` é a situação depois da mudança. Reativar quem já está ativo não muda nada nem grava histórico.
 
 ### Documentos do beneficiário
 

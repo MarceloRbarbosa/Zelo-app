@@ -6,7 +6,7 @@ Projeto piloto com a ONG **Lar de Margarida** (Tamoios, Cabo Frio - RJ).
 
 ## Funcionalidades
 
-- [x] **RF01 — Beneficiários:** CPF obrigatório e único, inativação com reativação, documentos anexados e remoção de dados a pedido (LGPD)
+- [x] **RF01 — Beneficiários:** CPF obrigatório e único, inativação com reativação e histórico, documentos anexados e remoção de dados a pedido (LGPD)
 - [x] **RF02 — Chamada digital:** registro e correção da chamada do dia, só para alunos matriculados
 - [x] **RF03 — Alerta de evasão:** beneficiários com 3 ou mais faltas consecutivas, com telefone para busca ativa
 - [x] **RF04 — Equipe e acesso:** senha provisória, troca no primeiro login, perfil, bloqueio imediato e hierarquia de perfis

@@ -2,8 +2,10 @@ package br.com.zelo.platform.beneficiary;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -14,6 +16,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -21,6 +24,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import br.com.zelo.platform.identity.StaffMemberService;
+import br.com.zelo.platform.identity.StaffSummary;
 import br.com.zelo.platform.shared.exception.ConflictException;
 import br.com.zelo.platform.shared.exception.NotFoundException;
 
@@ -39,6 +44,12 @@ class BeneficiaryServiceTest {
 
 	@Mock
 	private BeneficiaryDocumentService documentService;
+
+	@Mock
+	private BeneficiaryStatusChangeRepository statusChangeRepository;
+
+	@Mock
+	private StaffMemberService staffMemberService;
 
 	@InjectMocks
 	private BeneficiaryService service;
@@ -109,11 +120,36 @@ class BeneficiaryServiceTest {
 		when(repository.findByIdAndStatus(1L, BeneficiaryStatus.ACTIVE)).thenReturn(Optional.of(beneficiary));
 		when(repository.findByIdAndStatusIn(1L, VISIBLE)).thenReturn(Optional.of(beneficiary));
 
-		service.deactivate(1L);
+		service.deactivate(1L, 7L);
 		assertThat(beneficiary.getStatus()).isEqualTo(BeneficiaryStatus.INACTIVE);
 
-		service.reactivate(1L);
+		service.reactivate(1L, 7L);
 		assertThat(beneficiary.getStatus()).isEqualTo(BeneficiaryStatus.ACTIVE);
+
+		ArgumentCaptor<BeneficiaryStatusChange> changes = ArgumentCaptor.forClass(BeneficiaryStatusChange.class);
+		verify(statusChangeRepository, times(2)).save(changes.capture());
+		assertThat(changes.getAllValues()).extracting(BeneficiaryStatusChange::getStatus, BeneficiaryStatusChange::getChangedBy)
+			.containsExactly(tuple(BeneficiaryStatus.INACTIVE, 7L), tuple(BeneficiaryStatus.ACTIVE, 7L));
+	}
+
+	@Test
+	void reactivatingAnActiveBeneficiaryRecordsNothing() {
+		when(repository.findByIdAndStatusIn(1L, VISIBLE)).thenReturn(Optional.of(beneficiary(1L)));
+
+		service.reactivate(1L, 7L);
+
+		verify(statusChangeRepository, never()).save(any());
+	}
+
+	@Test
+	void statusHistoryNamesWhoMadeEachChange() {
+		when(repository.findByIdAndStatusIn(1L, VISIBLE)).thenReturn(Optional.of(beneficiary(1L)));
+		when(statusChangeRepository.findAllByBeneficiaryIdOrderByChangedAtDesc(1L))
+			.thenReturn(List.of(new BeneficiaryStatusChange(1L, BeneficiaryStatus.INACTIVE, 7L)));
+		when(staffMemberService.findSummaries(List.of(7L))).thenReturn(List.of(new StaffSummary(7L, "Clara")));
+
+		assertThat(service.statusHistory(1L)).extracting(StatusChangeResponse::status, StatusChangeResponse::changedBy)
+			.containsExactly(tuple(BeneficiaryStatus.INACTIVE, "Clara"));
 	}
 
 	@Test

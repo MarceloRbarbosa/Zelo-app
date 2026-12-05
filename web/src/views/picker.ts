@@ -17,8 +17,8 @@ export function beneficiaryPicker(
 
   const runSearch = async () => {
     const value = term.control.value.trim();
-    if (value.length < 2) {
-      results.replaceChildren(message('info', 'Digite pelo menos 2 letras do nome ou o documento completo.'));
+    if (value.length === 0) {
+      results.replaceChildren(message('info', 'Digite o nome (pode ser só a primeira letra) ou o documento completo.'));
       return;
     }
     results.replaceChildren(el('p', { role: 'status' }, 'Buscando…'));

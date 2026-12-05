@@ -1,6 +1,7 @@
 package br.com.zelo.platform.beneficiary;
 
 import static br.com.zelo.platform.SecurityTestSupport.admin;
+import static br.com.zelo.platform.SecurityTestSupport.coordinator;
 import static br.com.zelo.platform.SecurityTestSupport.volunteer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -38,7 +39,12 @@ class BeneficiaryApiIT {
 
 	@BeforeEach
 	void cleanDatabase() {
-		jdbcTemplate.execute("TRUNCATE attendances, activities, beneficiaries RESTART IDENTITY CASCADE");
+		jdbcTemplate.execute("TRUNCATE attendances, activities, beneficiaries, staff_members RESTART IDENTITY CASCADE");
+		// Deactivating and reactivating record who did it, so the token needs a real member.
+		jdbcTemplate.update("""
+				INSERT INTO staff_members (full_name, email, password_hash, member_type, role)
+				VALUES ('Clara Coordenadora', 'clara@zelo.local', 'x', 'COORDINATOR', 'ROLE_COORDINATOR')
+				""");
 	}
 
 	@Test
@@ -56,7 +62,7 @@ class BeneficiaryApiIT {
 	void createWithDuplicateCpfReturnsConflictWithTheExistingRecord() throws Exception {
 		mockMvc.perform(post(URL).with(admin()).contentType(MediaType.APPLICATION_JSON).content(body("52998224725")))
 			.andExpect(status().isCreated());
-		mockMvc.perform(delete(URL + "/1").with(admin())).andExpect(status().isNoContent());
+		mockMvc.perform(delete(URL + "/1").with(coordinator(1))).andExpect(status().isNoContent());
 
 		mockMvc.perform(post(URL).with(admin()).contentType(MediaType.APPLICATION_JSON).content(body("52998224725")))
 			.andExpect(status().isConflict())
@@ -64,9 +70,35 @@ class BeneficiaryApiIT {
 			.andExpect(jsonPath("$.fullName").value("Ana Souza"))
 			.andExpect(jsonPath("$.status").value("INACTIVE"));
 
-		mockMvc.perform(post(URL + "/1/reactivate").with(admin()))
+		mockMvc.perform(post(URL + "/1/reactivate").with(coordinator(1)))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.status").value("ACTIVE"));
+	}
+
+	@Test
+	void statusHistoryListsDeactivationsAndReactivationsWithWhoMadeThem() throws Exception {
+		mockMvc.perform(post(URL).with(admin()).contentType(MediaType.APPLICATION_JSON).content(body("52998224725")))
+			.andExpect(status().isCreated());
+		mockMvc.perform(delete(URL + "/1").with(coordinator(1))).andExpect(status().isNoContent());
+		mockMvc.perform(post(URL + "/1/reactivate").with(coordinator(1))).andExpect(status().isOk());
+		// Reactivating someone already active changes nothing and leaves no entry.
+		mockMvc.perform(post(URL + "/1/reactivate").with(coordinator(1))).andExpect(status().isOk());
+
+		mockMvc.perform(get(URL + "/1/status-history").with(admin()))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.length()").value(2))
+			.andExpect(jsonPath("$[0].status").value("ACTIVE"))
+			.andExpect(jsonPath("$[0].changedBy").value("Clara Coordenadora"))
+			.andExpect(jsonPath("$[1].status").value("INACTIVE"))
+			.andExpect(jsonPath("$[1].changedAt").exists());
+	}
+
+	@Test
+	void statusHistoryIsForAdminsAndCoordinatorsOnly() throws Exception {
+		mockMvc.perform(post(URL).with(admin()).contentType(MediaType.APPLICATION_JSON).content(body("52998224725")))
+			.andExpect(status().isCreated());
+
+		mockMvc.perform(get(URL + "/1/status-history").with(volunteer())).andExpect(status().isForbidden());
 	}
 
 	@Test
@@ -84,7 +116,7 @@ class BeneficiaryApiIT {
 		mockMvc.perform(post(URL).with(admin()).contentType(MediaType.APPLICATION_JSON).content(body("52998224725")))
 			.andExpect(status().isCreated());
 
-		mockMvc.perform(delete(URL + "/1").with(admin())).andExpect(status().isNoContent());
+		mockMvc.perform(delete(URL + "/1").with(coordinator(1))).andExpect(status().isNoContent());
 
 		assertThat(jdbcTemplate.queryForObject("SELECT status FROM beneficiaries WHERE id = 1", String.class))
 			.isEqualTo("INACTIVE");

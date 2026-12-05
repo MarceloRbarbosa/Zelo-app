@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import br.com.zelo.platform.shared.security.CurrentStaff;
 
 @RestController
 @RequestMapping("/api/v1/beneficiaries")
@@ -58,15 +61,21 @@ public class BeneficiaryController {
 
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
 	@PostMapping("/{id}/reactivate")
-	public BeneficiaryResponse reactivate(@PathVariable Long id) {
-		return service.reactivate(id);
+	public BeneficiaryResponse reactivate(@PathVariable Long id, Authentication authentication) {
+		return service.reactivate(id, CurrentStaff.from(authentication).id());
 	}
 
 	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> delete(@PathVariable Long id) {
-		service.deactivate(id);
+	public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
+		service.deactivate(id, CurrentStaff.from(authentication).id());
 		return ResponseEntity.noContent().build();
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN', 'COORDINATOR')")
+	@GetMapping("/{id}/status-history")
+	public List<StatusChangeResponse> statusHistory(@PathVariable Long id) {
+		return service.statusHistory(id);
 	}
 
 }

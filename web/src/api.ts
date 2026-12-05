@@ -142,6 +142,13 @@ export interface BeneficiaryDocument {
   uploadedAt: string;
 }
 
+// One deactivation (INACTIVE) or reactivation (ACTIVE); changedBy is null if that account no longer exists.
+export interface StatusChange {
+  status: 'ACTIVE' | 'INACTIVE';
+  changedAt: string;
+  changedBy: string | null;
+}
+
 export interface DataRemoval {
   id: number;
   beneficiaryId: number;
@@ -400,6 +407,7 @@ export const api = {
     request<Beneficiary>('PUT', `/beneficiaries/${id}`, body),
   deactivateBeneficiary: (id: number) => request<void>('DELETE', `/beneficiaries/${id}`),
   reactivateBeneficiary: (id: number) => request<Beneficiary>('POST', `/beneficiaries/${id}/reactivate`),
+  listStatusHistory: (id: number) => request<StatusChange[]>('GET', `/beneficiaries/${id}/status-history`),
 
   listDocuments: (beneficiaryId: number) =>
     request<BeneficiaryDocument[]>('GET', `/beneficiaries/${beneficiaryId}/documents`),

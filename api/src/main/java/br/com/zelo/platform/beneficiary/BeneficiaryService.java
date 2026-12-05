@@ -6,12 +6,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.com.zelo.platform.identity.StaffMemberService;
+import br.com.zelo.platform.identity.StaffSummary;
 import br.com.zelo.platform.shared.exception.ConflictException;
 import br.com.zelo.platform.shared.exception.NotFoundException;
 
@@ -26,11 +29,18 @@ public class BeneficiaryService {
 
 	private final BeneficiaryDocumentService documentService;
 
+	private final BeneficiaryStatusChangeRepository statusChangeRepository;
+
+	private final StaffMemberService staffMemberService;
+
 	public BeneficiaryService(BeneficiaryRepository repository, EnrollmentLookup enrollmentLookup,
-			BeneficiaryDocumentService documentService) {
+			BeneficiaryDocumentService documentService, BeneficiaryStatusChangeRepository statusChangeRepository,
+			StaffMemberService staffMemberService) {
 		this.repository = repository;
 		this.enrollmentLookup = enrollmentLookup;
 		this.documentService = documentService;
+		this.statusChangeRepository = statusChangeRepository;
+		this.staffMemberService = staffMemberService;
 	}
 
 	// Every filter is optional; by activity means beneficiaries currently enrolled in it.
@@ -110,15 +120,35 @@ public class BeneficiaryService {
 	}
 
 	@Transactional
-	public void deactivate(Long id) {
+	public void deactivate(Long id, Long staffId) {
 		findActive(id).deactivate();
+		statusChangeRepository.save(new BeneficiaryStatusChange(id, BeneficiaryStatus.INACTIVE, staffId));
 	}
 
 	@Transactional
-	public BeneficiaryResponse reactivate(Long id) {
+	public BeneficiaryResponse reactivate(Long id, Long staffId) {
 		Beneficiary beneficiary = findVisible(id);
-		beneficiary.reactivate();
+		// Reactivating someone already active changes nothing, so it leaves no trace in the history.
+		if (beneficiary.getStatus() == BeneficiaryStatus.INACTIVE) {
+			beneficiary.reactivate();
+			statusChangeRepository.save(new BeneficiaryStatusChange(id, BeneficiaryStatus.ACTIVE, staffId));
+		}
 		return BeneficiaryResponse.from(beneficiary);
+	}
+
+	// Most recent first, with the name of who made each change.
+	@Transactional(readOnly = true)
+	public List<StatusChangeResponse> statusHistory(Long id) {
+		findVisible(id);
+		List<BeneficiaryStatusChange> changes = statusChangeRepository.findAllByBeneficiaryIdOrderByChangedAtDesc(id);
+		Map<Long, String> names = staffMemberService
+			.findSummaries(changes.stream().map(BeneficiaryStatusChange::getChangedBy).distinct().toList())
+			.stream()
+			.collect(Collectors.toMap(StaffSummary::id, StaffSummary::fullName));
+		return changes.stream()
+			.map(change -> new StatusChangeResponse(change.getStatus(), change.getChangedAt(),
+					names.get(change.getChangedBy())))
+			.toList();
 	}
 
 	// Only on the beneficiary's (or guardian's) request; see the organization module.
